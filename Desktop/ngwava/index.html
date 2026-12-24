@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGWAVA STORE | Vente d'iPhone Neufs & Venue Grade A+ à Douala (Akwa MTN Dubaï)</title>
+    <meta name="description" content="NGWAVA STORE à Akwa, MTN Dubaï (Douala) : vente d'iPhone 16 Pro Max, 15 Pro Max, 14, 13, 12, 11, XR et plus. Livraison express à Douala et expédition sécurisée partout au Cameroun.">
+    
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chargement de la police Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES CSS & SYSTÈME DE DESIGN (STYLE APPLE STORE LUXE)
+           ========================================================================== */
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F7;
+            --bg-card: #FFFFFF;
+            --text-primary: #1D1D1F;
+            --text-secondary: #6E6E73;
+            --accent-blue: #0071E3;
+            --accent-blue-hover: #0077ED;
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #1EBE5D;
+            --border-light: #E5E5EA;
+            --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+            --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==========================================================================
+           ANIMATIONS PERSONNALISÉES & MICRO-INTERACTIONS
+           ========================================================================== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            100% {
+                transform: translateX(250%) skewX(-20deg);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fond animé subtil aux teintes claires et raffinées */
+        .animated-hero-bg {
+            background: linear-gradient(-45deg, #FFFFFF, #F5F5F7, #EBF4FF, #F2FBF6);
+            background-size: 300% 300%;
+            animation: gradientShift 14s ease infinite;
+        }
+
+        .floating-phone {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Effet de reflet lumineux sur les boutons principaux */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+            transform: translateX(-150%) skewX(-20deg);
+            transition: none;
+        }
+        .btn-shine:hover::after {
+            animation: shimmer 0.85s ease-in-out;
+        }
+
+        /* Badge WhatsApp flottant pulsant */
+        .whatsapp-float {
+            animation: pulseGlow 2.4s infinite;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cartes Produits */
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: #D2D2D7;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+        .product-img {
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Hero Slider transitions */
+        .slide-item {
+            display: none;
+            animation: fadeUp 0.65s ease forwards;
+        }
+        .slide-item.active {
+            display: grid;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C7C7CC;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8E8E93;
+        }
+
+        /* Glassmorphism Header */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-white text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
+
+    <!-- ==========================================================================
+         BANDEAU SUPÉRIEUR D'INFORMATION LOGISTIQUE & LOCALISATION
+         ========================================================================== -->
+    <div class="bg-[#1D1D1F] text-white text-xs sm:text-sm py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+            <div class="flex items-center justify-center gap-2 font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#25D366] animate-ping"></span>
+                <span><i class="fa-solid fa-location-dot text-[#25D366] mr-1"></i> Boutique Physique : <strong>Akwa, MTN Dubaï — Douala, Cameroun</strong></span>
+            </div>
+            <div class="text-gray-300 flex items-center justify-center gap-3">
+                <span><i class="fa-solid fa-truck-fast text-[#0071E3] mr-1"></i> Livraison express Douala & Expédition partout au Cameroun</span>
+                <span class="hidden md:inline text-gray-500">|</span>
+                <a href="tel:+237654865210" class="hidden md:inline hover:text-white font-semibold transition">
+                    <i class="fa-solid fa-phone mr-1 text-[#25D366]"></i> +237 6 54 86 52 10
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         EN-TÊTE / BARRE DE NAVIGATION PRINCIPALE
+         ========================================================================== -->
+    <header class="glass-nav sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo NGWAVA STORE -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center text-xl shadow-md group-hover:bg-[#0071E3] transition-colors duration-300">
+                    <i class="fa-brands fa-apple"></i>
+                </div>
+                <div>
+                    <span class="block font-extrabold text-lg sm:text-xl tracking-tight text-[#1D1D1F] leading-none">NGWAVA STORE</span>
+                    <span class="block text-[11px] font-medium text-[#6E6E73] tracking-wider uppercase mt-0.5">Akwa • MTN Dubaï • Douala</span>
+                </div>
+            </a>
+
+            <!-- Navigation Desktop -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#1D1D1F]">
+                <a href="#accueil" class="hover:text-[#0071E3] transition">Accueil</a>
+                <a href="#catalogue" class="hover:text-[#0071E3] transition">Catalogue iPhone</a>
+                <a href="#engagements" class="hover:text-[#0071E3] transition">Garanties & Livraison</a>
+                <a href="#temoignages" class="hover:text-[#0071E3] transition">Avis Clients</a>
+                <a href="#faq" class="hover:text-[#0071E3] transition">FAQ</a>
+                <a href="#contact" class="hover:text-[#0071E3] transition">Boutique Akwa</a>
+            </nav>
+
+            <!-- Actions Rapides -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#catalogue" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E5E5EA] text-sm font-semibold text-[#1D1D1F] transition">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-[#6E6E73]"></i>
+                    <span>Tous les modèles</span>
+                </a>
+                <a href="https://wa.me/237654865210?text=Bonjour%20NGWAVA%20STORE%20!%20Je%20souhaite%20avoir%20des%20informations%20sur%20vos%20iPhone%20disponibles." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-shine inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span class="hidden sm:inline">WhatsApp Direct</span>
+                    <span class="sm:hidden">Commander</span>
+                </a>
+                <!-- Bouton Menu Mobile -->
+                <button id="mobileMenuBtn" aria-label="Ouvrir le menu" class="lg:hidden p-2.5 rounded-xl bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E5E5EA] transition">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#accueil" class="block py-2 px-3 rounded-xl hover:bg-[#F5F5F7] font-medium">Accueil</a>
+            <a href="#catalogue" class="block py-2 px-3 rounded-xl hover:bg-[#F5F5F7] font-medium">Catalogue Complet iPhone</a>
+            <a href="#engagements" class="block py-2 px-3 rounded-xl hover:bg-[#F5F5F7] font-medium">Livraison & Expédition Cameroun</a>
+            <a href="#temoignages" class="block py-2 px-3 rounded-xl hover:bg-[#F5F5F7] font-medium">Témoignages Clients</a>
+            <a href="#faq" class="block py-2 px-3 rounded-xl hover:bg-[#F5F5F7] font-medium">Questions Fréquentes (FAQ)</a>
+            <a href="#contact" class="block py-2 px-3 rounded-xl hover:bg-[#F5F5F7] font-medium">Nous trouver à Akwa MTN Dubaï</a>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         HERO SLIDER INTERACTIF & ANIMÉ (VISUELS GRAND FORMAT SUR BUREAU & MOBILE)
+         ========================================================================== -->
+    <section id="accueil" class="animated-hero-bg relative overflow-hidden border-b border-gray-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            
+            <!-- Conteneur des Slides -->
+            <div id="heroSliderContainer" class="relative min-h-[470px] sm:min-h-[440px] flex items-center">
+                
+                <!-- SLIDE 1 : iPhone 16 Pro Max -->
+                <div class="slide-item active grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+                    <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-xs text-xs font-semibold text-[#0071E3]">
+                            <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+                            NOUVEAUTÉ DISPONIBLE À DOUALA
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1D1D1F] leading-[1.08]">
+                            iPhone 16 Pro Max.<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1D1D1F] via-[#0071E3] to-[#4A90E2]">Titane. Puissance pure.</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-[#6E6E73] max-w-xl mx-auto lg:mx-0">
+                            Découvrez l'excellence Apple chez <strong>NGWAVA STORE</strong> à Akwa, MTN Dubaï. Neuf scellé ou Venue Grade A+ certifié avec garantie boutique, livraison express à Douala et expédition sécurisée partout au Cameroun.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                            <button onclick="openOrderModal('iphone-16-pro-max')" class="btn-shine w-full sm:w-auto px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-lg shadow-[#25D366]/25 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Commander sur WhatsApp</span>
+                            </button>
+                            <a href="#catalogue" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-gray-200 font-semibold text-base text-center transition">
+                                Explorer tout le catalogue
+                            </a>
+                        </div>
+                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-medium text-[#6E6E73]">
+                            <span><i class="fa-solid fa-shield-halved text-[#0071E3] mr-1"></i> 100% Original Apple</span>
+                            <span><i class="fa-solid fa-battery-full text-[#25D366] mr-1"></i> Batterie certifiée</span>
+                            <span><i class="fa-solid fa-truck-fast text-[#1D1D1F] mr-1"></i> Expédition 24h-48h</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="relative w-full max-w-md lg:max-w-lg">
+                            <div class="absolute -inset-4 bg-gradient-to-tr from-[#0071E3]/15 via-transparent to-[#25D366]/15 rounded-full blur-2xl"></div>
+                            <img src="https://images.unsplash.com/photo-1726828537956-61ae115d7d7a?auto=format&fit=crop&w=900&q=85" 
+                                 onerror="this.src='https://placehold.co/800x600/F5F5F7/1D1D1F?text=iPhone+16+Pro+Max+-+NGWAVA+STORE'"
+                                 alt="iPhone 16 Pro Max NGWAVA STORE Douala" 
+                                 class="floating-phone relative w-full h-[320px] sm:h-[390px] object-cover rounded-3xl shadow-2xl border border-white/80">
+                            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg border border-gray-100">
+                                <p class="text-xs text-[#6E6E73] font-medium">À partir de</p>
+                                <p class="text-lg font-extrabold text-[#1D1D1F]">795 000 FCFA <span class="text-xs font-normal text-[#0071E3]">• En stock</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 : iPhone 15 Pro Max & Série 15 -->
+                <div class="slide-item grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+                    <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-xs text-xs font-semibold text-[#1D1D1F]">
+                            <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+                            MEILLEUR RAPPORT QUALITÉ / PRIX
+                        </div>
+                        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1D1D1F] leading-[1.08]">
+                            iPhone 15 Pro Max.<br>
+                            <span class="text-[#0071E3]">L'icône en Titane Naturel.</span>
+                        </h2>
+                        <p class="text-base sm:text-lg text-[#6E6E73] max-w-xl mx-auto lg:mx-0">
+                            Puce A17 Pro, port USB-C ultra-rapide et zoom optique 5x. Testez votre appareil sur place dans notre showroom à <strong>Akwa MTN Dubaï</strong> ou recevez-le chez vous à Yaoundé, Bafoussam, Kribi ou Garoua.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                            <button onclick="openOrderModal('iphone-15-pro-max')" class="btn-shine w-full sm:w-auto px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base shadow-lg shadow-[#25D366]/25 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Commander le 15 Pro Max</span>
+                            </button>
+                            <a href="#catalogue" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-gray-200 font-semibold text-base text-center transition">
+                                Voir tous les modèles
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="relative w-full max-w-md lg:max-w-lg">
+                            <div class="absolute -inset-4 bg-gradient-to-tr from-gray-300/30 via-transparent to-[#0071E3]/15 rounded-full blur-2xl"></div>
+                            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85" 
+                                 onerror="this.src='https://placehold.co/800x600/F5F5F7/1D1D1F?text=iPhone+15+Pro+Max+-+NGWAVA+STORE'"
+                                 alt="iPhone 15 Pro Max Titane" 
+                                 class="floating-phone relative w-full h-[320px] sm:h-[390px] object-cover rounded-3xl shadow-2xl border border-white/80">
+                            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg border border-gray-100">
+                                <p class="text-xs text-[#6E6E73] font-medium">À partir de</p>
+                                <p class="text-lg font-extrabold text-[#1D1D1F]">620 000 FCFA <span class="text-xs font-normal text-[#25D366]">• Venue Grade A+ & Neuf</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 : Gamme Complète iPhone 14, 13, 12, 11, XR -->
+                <div class="slide-item grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+                    <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-xs text-xs font-semibold text-[#0071E3]">
+                            <span class="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+                            TOUS LES BUDGETS • DU XR AU 16 PRO MAX
+                        </div>
+                        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1D1D1F] leading-[1.08]">
+                            Votre iPhone idéal.<br>
+                            <span class="text-[#0071E3]">Livré partout au Cameroun.</span>
+                        </h2>
+                        <p class="text-base sm:text-lg text-[#6E6E73] max-w-xl mx-auto lg:mx-0">
+                            Du légendaire <strong>iPhone XR</strong> dès 115 000 FCFA aux <strong>iPhone 11, 12, 13 et 14 Pro Max</strong>. Chaque téléphone est rigoureusement contrôlé sur 35 points techniques avant mise en vente.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                            <a href="#catalogue" class="btn-shine w-full sm:w-auto px-7 py-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-bold text-base shadow-lg shadow-[#0071E3]/25 flex items-center justify-center gap-2 transition">
+                                <span>Comparer les prix en FCFA</span>
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-gray-200 font-semibold text-base text-center transition">
+                                Visiter Akwa MTN Dubaï
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="relative w-full max-w-md lg:max-w-lg">
+                            <div class="absolute -inset-4 bg-gradient-to-tr from-[#0071E3]/15 via-transparent to-purple-200/30 rounded-full blur-2xl"></div>
+                            <img src="https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=900&q=85" 
+                                 onerror="this.src='https://placehold.co/800x600/F5F5F7/1D1D1F?text=Collection+iPhone+-+NGWAVA+STORE'"
+                                 alt="Gamme complète iPhone 14 Pro Max et modèles Apple" 
+                                 class="floating-phone relative w-full h-[320px] sm:h-[390px] object-cover rounded-3xl shadow-2xl border border-white/80">
+                            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg border border-gray-100">
+                                <p class="text-xs text-[#6E6E73] font-medium">Paiement sécurisé</p>
+                                <p class="text-sm font-extrabold text-[#1D1D1F]">Cash • MTN MoMo • Orange Money</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Contrôles du Carrousel (Flèches + Indicateurs) -->
+            <div class="mt-8 flex items-center justify-between border-t border-gray-200/70 pt-5">
+                <div class="flex items-center gap-2.5" id="sliderDots">
+                    <button onclick="goToSlide(0)" aria-label="Slide 1" class="slider-dot h-2.5 w-8 rounded-full bg-[#1D1D1F] transition-all duration-300 cursor-pointer"></button>
+                    <button onclick="goToSlide(1)" aria-label="Slide 2" class="slider-dot h-2.5 w-2.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 cursor-pointer"></button>
+                    <button onclick="goToSlide(2)" aria-label="Slide 3" class="slider-dot h-2.5 w-2.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 cursor-pointer"></button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="prevSlide()" aria-label="Diapositive précédente" class="w-10 h-10 rounded-full bg-white border border-gray-200 hover:bg-[#1D1D1F] hover:text-white flex items-center justify-center transition shadow-xs cursor-pointer">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button onclick="nextSlide()" aria-label="Diapositive suivante" class="w-10 h-10 rounded-full bg-white border border-gray-200 hover:bg-[#1D1D1F] hover:text-white flex items-center justify-center transition shadow-xs cursor-pointer">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         BANDEAU DE RÉASSURANCE & LOGISTIQUE CAMEROUN
+         ========================================================================== -->
+    <section id="engagements" class="py-10 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Engagement 1 -->
+                <div class="reveal p-5 rounded-2xl bg-[#F5F5F7] flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-[#0071E3] flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-[#1D1D1F]">Authenticité & Garantie</h3>
+                        <p class="text-xs text-[#6E6E73] mt-1">iPhone 100% d'origine vérifiés par numéro de série Apple avec garantie boutique.</p>
+                    </div>
+                </div>
+                <!-- Engagement 2 -->
+                <div class="reveal p-5 rounded-2xl bg-[#F5F5F7] flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-[#25D366] flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-[#1D1D1F]">Livraison & Expédition</h3>
+                        <p class="text-xs text-[#6E6E73] mt-1">Livraison express à Douala et expédition sécurisée vers Yaoundé, Bafoussam, Kribi, Garoua...</p>
+                    </div>
+                </div>
+                <!-- Engagement 3 -->
+                <div class="reveal p-5 rounded-2xl bg-[#F5F5F7] flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-[#1D1D1F] flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-[#1D1D1F]">Test Complet Avant Achat</h3>
+                        <p class="text-xs text-[#6E6E73] mt-1">Contrôle Face ID, True Tone, caméras, réseau et santé batterie en boutique à Akwa.</p>
+                    </div>
+                </div>
+                <!-- Engagement 4 -->
+                <div class="reveal p-5 rounded-2xl bg-[#F5F5F7] flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-[#0071E3] flex items-center justify-center text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-[#1D1D1F]">Paiements Flexibles</h3>
+                        <p class="text-xs text-[#6E6E73] mt-1">Payez en Espèces à la livraison (Douala), par MTN Mobile Money ou Orange Money.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         CATALOGUE COMPLET DES IPHONE (RECHERCHE + FILTRES + GRILLE DYNAMIQUE)
+         ========================================================================== -->
+    <section id="catalogue" class="py-16 sm:py-24 bg-[#F5F5F7]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- En-tête de section -->
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0071E3]">Catalogue Officiel NGWAVA STORE</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1D1D1F] mt-2">
+                    Tous les modèles iPhone disponibles.
+                </h2>
+                <p class="text-sm sm:text-base text-[#6E6E73] mt-3">
+                    Retrouvez l'intégralité des générations d'iPhone au meilleur prix en FCFA à Douala (Akwa, MTN Dubaï). Sélectionnez un modèle pour configurer votre capacité et commander directement sur WhatsApp.
+                </p>
+            </div>
+
+            <!-- Barre de Recherche & Filtres Dynamiques -->
+            <div class="bg-white p-4 sm:p-6 rounded-3xl shadow-xs border border-gray-200/80 mb-10 reveal">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    
+                    <!-- Recherche en temps réel -->
+                    <div class="md:col-span-5 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#6E6E73]"></i>
+                        <input type="text" id="searchInput" placeholder="Rechercher un modèle (ex: 15 Pro Max, XR, 13, 16)..." 
+                               class="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white text-sm outline-none transition">
+                    </div>
+
+                    <!-- Filtre par Série -->
+                    <div class="md:col-span-3">
+                        <select id="seriesFilter" aria-label="Filtrer par série" class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white text-sm font-medium outline-none cursor-pointer transition">
+                            <option value="ALL">Toutes les séries (X à 16)</option>
+                            <option value="16">Série iPhone 16</option>
+                            <option value="15">Série iPhone 15</option>
+                            <option value="14">Série iPhone 14</option>
+                            <option value="13">Série iPhone 13</option>
+                            <option value="12">Série iPhone 12</option>
+                            <option value="11">Série iPhone 11</option>
+                            <option value="CLASSICS">Classiques & SE (X, XR, XS, SE, 8+)</option>
+                        </select>
+                    </div>
+
+                    <!-- Filtre par État -->
+                    <div class="md:col-span-2">
+                        <select id="conditionFilter" aria-label="Filtrer par état" class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white text-sm font-medium outline-none cursor-pointer transition">
+                            <option value="ALL">Tous les états</option>
+                            <option value="Neuf Scellé">Neuf Scellé</option>
+                            <option value="Venue Grade A+">Venue Grade A+</option>
+                        </select>
+                    </div>
+
+                    <!-- Tri par Prix -->
+                    <div class="md:col-span-2">
+                        <select id="sortFilter" aria-label="Trier par prix" class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white text-sm font-medium outline-none cursor-pointer transition">
+                            <option value="featured">Tri : Populaires</option>
+                            <option value="price-asc">Prix : Croissant</option>
+                            <option value="price-desc">Prix : Décroissant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pilules de filtres rapides -->
+                <div class="flex items-center gap-2 overflow-x-auto pt-4 mt-4 border-t border-gray-100 pb-1" id="quickFilterPills">
+                    <button data-series="ALL" class="pill-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white whitespace-nowrap transition cursor-pointer">Tout voir (<span id="totalCountBadge">27</span>)</button>
+                    <button data-series="16" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">iPhone 16</button>
+                    <button data-series="15" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">iPhone 15</button>
+                    <button data-series="14" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">iPhone 14</button>
+                    <button data-series="13" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">iPhone 13</button>
+                    <button data-series="12" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">iPhone 12</button>
+                    <button data-series="11" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">iPhone 11</button>
+                    <button data-series="CLASSICS" class="pill-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] text-[#1D1D1F] hover:bg-gray-200 whitespace-nowrap transition cursor-pointer">XR / XS / X / SE</button>
+                </div>
+            </div>
+
+            <!-- Compteur de résultats -->
+            <div class="flex items-center justify-between mb-6 text-sm text-[#6E6E73]">
+                <p>Affichage de <strong id="visibleCount" class="text-[#1D1D1F]">0</strong> modèle(s) disponible(s)</p>
+                <span class="hidden sm:inline"><i class="fa-solid fa-circle-check text-[#25D366] mr-1"></i> Prix actualisés en Francs CFA (FCFA)</span>
+            </div>
+
+            <!-- Grille des Produits (Injectée par JavaScript) -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Les cartes produits complètes seront générées ici -->
+            </div>
+
+            <!-- Message si aucun résultat -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-gray-200">
+                <div class="w-16 h-16 rounded-full bg-[#F5F5F7] text-[#6E6E73] flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                </div>
+                <h3 class="text-lg font-bold text-[#1D1D1F]">Aucun modèle ne correspond à votre recherche</h3>
+                <p class="text-sm text-[#6E6E73] mt-1 mb-5">Essayez un autre mot-clé ou réinitialisez les filtres pour voir tout notre stock.</p>
+                <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-[#0071E3] text-white text-sm font-semibold hover:bg-[#0077ED] transition cursor-pointer">
+                    Réinitialiser les filtres
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION À PROPOS, SHOWROOM AKWA MTN DUBAÏ & LOGISTIQUE CAMEROUN
+         ========================================================================== -->
+    <section class="py-16 sm:py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                
+                <!-- Visuel Boutique & Confiance -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=85" 
+                             onerror="this.src='https://placehold.co/900x650/1D1D1F/FFFFFF?text=NGWAVA+STORE+-+Akwa+MTN+Dubai'"
+                             alt="Espace Apple NGWAVA STORE Akwa Douala" 
+                             class="w-full h-[360px] sm:h-[440px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#25D366] text-white text-xs font-bold w-fit mb-3">
+                                <i class="fa-solid fa-store"></i> BOUTIQUE PHYSIQUE VÉRIFIÉE
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold">NGWAVA STORE — Akwa, MTN Dubaï</h3>
+                            <p class="text-sm text-gray-200 mt-1">Douala, Cameroun • Ouvert du Lundi au Samedi de 08h30 à 19h30</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texte Stratégique & Couverture Nationale -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0071E3]">Pourquoi choisir NGWAVA STORE ?</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1D1D1F]">
+                        La référence de l'iPhone authentique à Douala et partout au Cameroun.
+                    </h2>
+                    <p class="text-[#6E6E73] text-base leading-relaxed">
+                        Située au cœur du pôle technologique d'<strong>Akwa à MTN Dubaï (Douala)</strong>, <strong>NGWAVA STORE</strong> accompagne des centaines de clients exigeants dans l'acquisition de leur smartphone Apple. Que vous recherchiez un <strong>iPhone neuf scellé</strong> ou un <strong>iPhone Venue Grade A+</strong> impeccablement entretenu, chaque appareil passe un diagnostic complet (batterie, écran True Tone, Face ID, caméras, déblocage tout opérateur).
+                    </p>
+
+                    <!-- Encart Logistique Livraison & Expédition -->
+                    <div class="p-5 rounded-2xl bg-[#F5F5F7] border border-gray-200/80 space-y-3">
+                        <h4 class="font-bold text-[#1D1D1F] flex items-center gap-2">
+                            <i class="fa-solid fa-plane-departure text-[#0071E3]"></i>
+                            <span>Service de Livraison & d'Expédition Nationale</span>
+                        </h4>
+                        <ul class="space-y-2 text-sm text-[#6E6E73]">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#25D366] mt-1"></i>
+                                <span><strong class="text-[#1D1D1F]">À Douala :</strong> Livraison rapide par coursier sous 1h à 2h (Akwa, Bonapriso, Bonamoussadi, Makepe, Logpom, Deido, Bonabéri...) avec paiement à la réception.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#25D366] mt-1"></i>
+                                <span><strong class="text-[#1D1D1F]">Expédition dans toutes les villes du Cameroun :</strong> Envoi sécurisé via agences de voyage agréées (Finexs, Général Express, Touristique...) vers <strong>Yaoundé, Bafoussam, Kribi, Limbé, Buea, Bamenda, Ngaoundéré, Garoua et Maroua</strong> avec vidéo de vérification avant départ.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="https://wa.me/237654865210?text=Bonjour%20NGWAVA%20STORE%20!%20Je%20souhaite%20passer%20en%20boutique%20%C3%A0%20Akwa%20MTN%20Duba%C3%AF%20ou%20commander%20un%20iPhone." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-shine px-6 py-3.5 rounded-full bg-[#1D1D1F] hover:bg-[#0071E3] text-white text-sm font-bold transition inline-flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
+                            <span>Discuter avec un conseiller (+237 6 54 86 52 10)</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PREUVE SOCIALE : 6 TÉMOIGNAGES VÉRIFIÉS DE CLIENTS CAMEROUNAIS
+         ========================================================================== -->
+    <section id="temoignages" class="py-16 sm:py-24 bg-[#F5F5F7] border-t border-gray-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#25D366]">Satisfaction Client 4.9/5 ★</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1D1D1F] mt-2">
+                    Ce que disent nos clients.
+                </h2>
+                <p class="text-sm sm:text-base text-[#6E6E73] mt-3">
+                    La confiance se gagne par la qualité. Découvrez les retours authentiques de nos clients à Douala et dans les autres villes du Cameroun.
+                </p>
+            </div>
+
+            <!-- Grille des 6 témoignages -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Avis 1 -->
+                <article class="reveal bg-white p-7 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <i class="fa-solid fa-circle-check"></i> Achat Vérifié
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#1D1D1F] leading-relaxed italic">
+                            "J'ai acheté mon <strong>iPhone 15 Pro Max 256 Go</strong> directement à la boutique NGWAVA STORE à Akwa MTN Dubaï. Accueil très professionnel, téléphone 100% original avec 98% de batterie et garantie écrite. Je recommande les yeux fermés !"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-5 mt-5 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-[#1D1D1F] text-white font-bold flex items-center justify-center text-sm">JK</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#1D1D1F]">Jean-Baptiste Kamga</h4>
+                            <p class="text-xs text-[#6E6E73]">Douala (Bonamoussadi) • iPhone 15 Pro Max</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Avis 2 -->
+                <article class="reveal bg-white p-7 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <i class="fa-solid fa-circle-check"></i> Achat Vérifié
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#1D1D1F] leading-relaxed italic">
+                            "J'étais un peu stressée de commander depuis Yaoundé, mais le service client sur WhatsApp m'a envoyé des vidéos du téléphone et du numéro de série avant l'expédition par Finexs. J'ai reçu mon <strong>iPhone 14 Pro</strong> le lendemain matin intact !"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-5 mt-5 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-[#0071E3] text-white font-bold flex items-center justify-center text-sm">CN</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#1D1D1F]">Clarisse Ngo Mpeck</h4>
+                            <p class="text-xs text-[#6E6E73]">Yaoundé (Bastos) • iPhone 14 Pro</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Avis 3 -->
+                <article class="reveal bg-white p-7 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <i class="fa-solid fa-circle-check"></i> Achat Vérifié
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#1D1D1F] leading-relaxed italic">
+                            "Très fiable ! J'ai pris un <strong>iPhone 13 128 Go</strong> livré à Makepe en moins d'une heure. Le téléphone est propre comme un neuf, aucune rayure, Face ID ultra rapide et la batterie tient toute la journée sans souci."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-5 mt-5 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-[#25D366] text-white font-bold flex items-center justify-center text-sm">AF</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#1D1D1F]">Arnaud Fotso</h4>
+                            <p class="text-xs text-[#6E6E73]">Douala (Makepe) • iPhone 13</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Avis 4 -->
+                <article class="reveal bg-white p-7 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <i class="fa-solid fa-circle-check"></i> Achat Vérifié
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#1D1D1F] leading-relaxed italic">
+                            "NGWAVA STORE est devenue ma référence à MTN Dubaï. J'y ai acheté un <strong>iPhone 16 Pro Max neuf scellé</strong> pour mon activité. Prix très compétitif par rapport au marché et facture fournie sur place."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-5 mt-5 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-[#1D1D1F] text-white font-bold flex items-center justify-center text-sm">MT</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#1D1D1F]">Moussa Tchouameni</h4>
+                            <p class="text-xs text-[#6E6E73]">Douala (Bonapriso) • iPhone 16 Pro Max</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Avis 5 -->
+                <article class="reveal bg-white p-7 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <i class="fa-solid fa-circle-check"></i> Achat Vérifié
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#1D1D1F] leading-relaxed italic">
+                            "Expédition rapide jusqu'à Bafoussam ! Colis super bien emballé et protégé. L'<strong>iPhone 12 Pro Max</strong> fonctionne à merveille, réseau 4G/5G impeccable et appareil photo d'une netteté incroyable. Merci NGWAVA STORE !"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-5 mt-5 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-[#0071E3] text-white font-bold flex items-center justify-center text-sm">SD</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#1D1D1F]">Sandrine Djoumessi</h4>
+                            <p class="text-xs text-[#6E6E73]">Bafoussam • iPhone 12 Pro Max</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Avis 6 -->
+                <article class="reveal bg-white p-7 rounded-3xl border border-gray-200/80 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <i class="fa-solid fa-circle-check"></i> Achat Vérifié
+                            </span>
+                        </div>
+                        <p class="text-sm text-[#1D1D1F] leading-relaxed italic">
+                            "Avec mon budget étudiant, j'ai trouvé un superbe <strong>iPhone XR 128 Go</strong> chez NGWAVA STORE à Akwa. Le vendeur a pris le temps de tout configurer (iCloud, WhatsApp) gratuitement. Service 5 étoiles !"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-5 mt-5 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-[#25D366] text-white font-bold flex items-center justify-center text-sm">KE</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-[#1D1D1F]">Kevin Eboa</h4>
+                            <p class="text-xs text-[#6E6E73]">Douala (Logpom) • iPhone XR</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOIRE AUX QUESTIONS (FAQ) INTERACTIVE EN ACCORDÉON
+         ========================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0071E3]">Questions Fréquentes</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1D1D1F] mt-2">
+                    Tout savoir avant de commander.
+                </h2>
+            </div>
+
+            <div class="space-y-4 reveal" id="faqAccordion">
+                <!-- Question 1 -->
+                <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-[#1D1D1F] hover:bg-[#F5F5F7] transition cursor-pointer">
+                        <span>Vos iPhone sont-ils 100% originaux Apple et débloqués tout opérateur ?</span>
+                        <i class="fa-solid fa-plus text-[#0071E3] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-6 text-sm text-[#6E6E73] leading-relaxed border-t border-gray-100 pt-4">
+                        Oui, absolument. Tous les téléphones vendus chez <strong>NGWAVA STORE</strong> (Neufs Scellés ou Venue Grade A+) sont des produits 100% authentiques Apple, officiellement désimlockés (Factory Unlocked). Ils fonctionnent immédiatement avec toutes les cartes SIM et eSIM (MTN Cameroon, Orange Cameroun, Camtel, Nexttel) ainsi qu'à l'international.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-[#1D1D1F] hover:bg-[#F5F5F7] transition cursor-pointer">
+                        <span>Comment se passe l'expédition si je réside hors de Douala (Yaoundé, Bafoussam, Kribi, Garoua...) ?</span>
+                        <i class="fa-solid fa-plus text-[#0071E3] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-6 text-sm text-[#6E6E73] leading-relaxed border-t border-gray-100 pt-4">
+                        C'est très simple et 100% sécurisé : une fois votre modèle choisi sur WhatsApp (+237 6 54 86 52 10), notre équipe vous filme le téléphone (numéro IMEI, état esthétique, capacité de batterie) et le colis scellé. Nous expédions le jour même via les meilleures agences de transport (Finexs Voyages, Général Express, Touristique Express) et vous transmettons le bordereau d'envoi en temps réel.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-[#1D1D1F] hover:bg-[#F5F5F7] transition cursor-pointer">
+                        <span>Quelle est la différence entre « Neuf Scellé » et « Venue Grade A+ » ?</span>
+                        <i class="fa-solid fa-plus text-[#0071E3] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-6 text-sm text-[#6E6E73] leading-relaxed border-t border-gray-100 pt-4">
+                        <strong>Neuf Scellé :</strong> Téléphone jamais activé dans sa boîte d'origine Apple scellée avec 100% de batterie et 1 an de garantie internationale Apple.<br>
+                        <strong>Venue Grade A+ :</strong> Téléphone importé d'occasion en état quasi neuf (zéro choc, aucune pièce remplacée, Face ID et True Tone 100% fonctionnels, santé de batterie généralement entre 88% et 100%), couvert par notre garantie boutique NGWAVA STORE.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="faq-item border border-gray-200 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-[#1D1D1F] hover:bg-[#F5F5F7] transition cursor-pointer">
+                        <span>Acceptez-vous le troc / la reprise de mon ancien iPhone ?</span>
+                        <i class="fa-solid fa-plus text-[#0071E3] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 sm:px-6 pb-6 text-sm text-[#6E6E73] leading-relaxed border-t border-gray-100 pt-4">
+                        Oui ! Si vous êtes à Douala, passez directement à notre boutique à <strong>Akwa, MTN Dubaï</strong> avec votre ancien iPhone (à partir de l'iPhone 11). Nos techniciens évaluent son état sur place en 10 minutes et déduisent sa valeur du prix du nouveau modèle que vous souhaitez acquérir.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PIED DE PAGE COMPLET (FOOTER)
+         ========================================================================== -->
+    <footer id="contact" class="bg-[#1D1D1F] text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-gray-800">
+                
+                <!-- Colonne 1 : Marque -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-white text-[#1D1D1F] flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-apple"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight">NGWAVA STORE</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Votre boutique de référence spécialisée dans la vente d'iPhone neufs et Venue Grade A+ à Douala. Qualité certifiée, prix transparents en FCFA, livraison rapide et expédition partout au Cameroun.
+                    </p>
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="https://wa.me/237654865210" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="tel:+237654865210" class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-[#0071E3] transition">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Localisation & Horaires -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="font-bold text-base text-white">Localisation & Horaires</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-[#25D366] mt-1"></i>
+                            <span><strong class="text-white">Adresse Boutique :</strong><br>Akwa, MTN Dubaï — Douala, Cameroun</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-clock text-[#0071E3] mt-1"></i>
+                            <span><strong class="text-white">Horaires d'ouverture :</strong><br>Lundi – Samedi : 08h30 à 19h30<br>Dimanche : Sur rendez-vous WhatsApp</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-truck-fast text-[#25D366] mt-1"></i>
+                            <span><strong class="text-white">Zone de couverture :</strong><br>Livraison Douala & Expédition nationale (Yaoundé, Bafoussam, Kribi, Garoua, etc.)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Contact Direct -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="font-bold text-base text-white">Service Client & Commandes</h4>
+                    <p class="text-sm text-gray-400">
+                        Une question sur la disponibilité d'un modèle, une couleur ou les frais d'expédition vers votre ville ?
+                    </p>
+                    <div class="p-4 rounded-2xl bg-gray-900 border border-gray-800 space-y-3">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Ligne Officielle WhatsApp & Appels</p>
+                        <p class="text-xl font-extrabold text-white tracking-wide">+237 6 54 86 52 10</p>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <a href="https://wa.me/237654865210?text=Bonjour%20NGWAVA%20STORE%20!%20Je%20souhaite%20commander%20un%20iPhone." 
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex-1 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold text-center transition">
+                                <i class="fa-brands fa-whatsapp mr-1"></i> Écrire sur WhatsApp
+                            </a>
+                            <a href="tel:+237654865210" class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-gray-200 text-[#1D1D1F] text-xs font-bold text-center transition">
+                                <i class="fa-solid fa-phone mr-1"></i> Appeler maintenant
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bas du footer -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; <span id="currentYear"></span> <strong>NGWAVA STORE</strong> — Akwa, MTN Dubaï, Douala, Cameroun. Tous droits réservés.</p>
+                <p>Apple et iPhone sont des marques déposées d'Apple Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         BOUTON FLOTTANT WHATSAPP PERMANENT
+         ========================================================================== -->
+    <a href="https://wa.me/237654865210?text=Bonjour%20NGWAVA%20STORE%20!%20Je%20visite%20votre%20site%20et%20j'aimerais%20commander%20un%20iPhone." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contacter NGWAVA STORE sur WhatsApp"
+       class="whatsapp-float fixed bottom-5 right-5 z-40 flex items-center gap-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <div class="hidden sm:block text-left pr-1">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider opacity-90 leading-none">En ligne • Douala</span>
+            <span class="block text-sm font-extrabold leading-tight">Commander WhatsApp</span>
+        </div>
+    </a>
+
+    <!-- ==========================================================================
+         MODALE 1 : FICHE DÉTAILS TECHNIQUES DU TÉLÉPHONE
+         ========================================================================== -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-[fadeUp_0.3s_ease] max-h-[90vh] flex flex-col">
+            <!-- Header Modale -->
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-[#F5F5F7]">
+                <span id="detailBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#0071E3] text-white">Série iPhone</span>
+                <button onclick="closeModal('detailsModal')" aria-label="Fermer" class="w-9 h-9 rounded-full bg-white hover:bg-gray-200 flex items-center justify-center text-[#1D1D1F] transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Corps Modale -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                    <div class="sm:col-span-5">
+                        <img id="detailImg" src="" alt="" class="w-full h-56 object-cover rounded-2xl border border-gray-100 shadow-sm">
+                    </div>
+                    <div class="sm:col-span-7 space-y-3">
+                        <h3 id="detailTitle" class="text-2xl font-extrabold text-[#1D1D1F]"></h3>
+                        <p id="detailPrice" class="text-xl font-extrabold text-[#0071E3]"></p>
+                        <p id="detailDesc" class="text-sm text-[#6E6E73] leading-relaxed"></p>
+                        <div class="flex flex-wrap gap-2 pt-1" id="detailColorsList"></div>
+                    </div>
+                </div>
+
+                <!-- Tableau des spécifications -->
+                <div class="bg-[#F5F5F7] rounded-2xl p-5 space-y-3">
+                    <h4 class="font-bold text-sm text-[#1D1D1F] uppercase tracking-wider">Fiche Technique & Contrôle NGWAVA STORE</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="bg-white p-3 rounded-xl">
+                            <span class="block text-xs text-[#6E6E73]">Écran</span>
+                            <strong id="detailScreen" class="text-[#1D1D1F]"></strong>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl">
+                            <span class="block text-xs text-[#6E6E73]">Processeur</span>
+                            <strong id="detailChip" class="text-[#1D1D1F]"></strong>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl">
+                            <span class="block text-xs text-[#6E6E73]">Appareil Photo</span>
+                            <strong id="detailCamera" class="text-[#1D1D1F]"></strong>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl">
+                            <span class="block text-xs text-[#6E6E73]">État Batterie & Garantie</span>
+                            <strong id="detailBattery" class="text-[#25D366]"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Modale -->
+            <div class="px-6 py-4 border-t border-gray-100 bg-white flex flex-col sm:flex-row gap-3 justify-end">
+                <button onclick="closeModal('detailsModal')" class="px-5 py-3 rounded-full bg-[#F5F5F7] hover:bg-gray-200 text-sm font-semibold text-[#1D1D1F] transition cursor-pointer">
+                    Fermer
+                </button>
+                <button id="detailOrderBtn" class="btn-shine px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Configurer & Commander sur WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODALE 2 : TUNNEL DE COMMANDE INTELLIGENTE WHATSAPP
+         ========================================================================== -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-[fadeUp_0.3s_ease] max-h-[92vh] flex flex-col">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-[#1D1D1F] text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-[#25D366] text-2xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight">Finaliser sur WhatsApp</h3>
+                        <p class="text-[11px] text-gray-300">NGWAVA STORE • +237 6 54 86 52 10</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('orderModal')" aria-label="Fermer" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Formulaire de Configuration -->
+            <form id="whatsappOrderForm" class="p-6 overflow-y-auto space-y-5">
+                <!-- Résumé téléphone sélectionné -->
+                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-[#F5F5F7] border border-gray-200/80">
+                    <img id="orderPhoneImg" src="" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <span id="orderPhoneCondition" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-[#0071E3]"></span>
+                        <h4 id="orderPhoneName" class="font-extrabold text-base text-[#1D1D1F] truncate mt-0.5"></h4>
+                        <p id="orderDynamicPrice" class="text-lg font-extrabold text-[#25D366]"></p>
+                    </div>
+                </div>
+
+                <!-- Choix de la Capacité de Stockage -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#1D1D1F] mb-2">1. Choisissez la capacité de stockage</label>
+                    <div id="storageOptionsContainer" class="grid grid-cols-3 gap-2">
+                        <!-- Boutons générés dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Choix de la Couleur -->
+                <div>
+                    <label for="orderColorSelect" class="block text-xs font-bold uppercase tracking-wider text-[#1D1D1F] mb-1.5">2. Couleur souhaitée</label>
+                    <select id="orderColorSelect" class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-gray-200 focus:border-[#0071E3] focus:bg-white text-sm font-medium outline-none">
+                        <!-- Options générées dynamiquement -->
+                    </select>
+                </div>
+
+                <!-- Choix du Mode de Réception -->
+                <div>
+                    <label for="orderDeliverySelect" class="block text-xs font-bold uppercase tracking-wider text-[#1D1D1F] mb-1.5">3. Mode de récupération / livraison</label>
+                    <select id="orderDeliverySelect" class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-gray-200 focus:border-[#0071E3] focus:bg-white text-sm font-medium outline-none">
+                        <option value="Retrait en boutique (Akwa, MTN Dubaï - Douala)">🏪 Retrait en boutique à Akwa, MTN Dubaï (Gratuit)</option>
+                        <option value="Livraison express à domicile à Douala">🛵 Livraison express à Douala (Paiement à la réception)</option>
+                        <option value="Expédition sécurisée vers Yaoundé">🚌 Expédition sécurisée vers Yaoundé (Agence)</option>
+                        <option value="Expédition sécurisée vers Bafoussam / Ouest">🚌 Expédition sécurisée vers Bafoussam / Ouest</option>
+                        <option value="Expédition sécurisée vers Kribi / Limbé / Buea">🚌 Expédition sécurisée vers Kribi / Limbé / Buea</option>
+                        <option value="Expédition sécurisée vers Garoua / Ngaoundéré / Maroua">✈️ Expédition sécurisée vers le Grand Nord</option>
+                    </select>
+                </div>
+
+                <!-- Nom complet du client -->
+                <div>
+                    <label for="orderCustomerName" class="block text-xs font-bold uppercase tracking-wider text-[#1D1D1F] mb-1.5">4. Votre nom complet (ou prénom)</label>
+                    <input type="text" id="orderCustomerName" required placeholder="Ex: Marc Ondoa" 
+                           class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-gray-200 focus:border-[#0071E3] focus:bg-white text-sm outline-none">
+                </div>
+
+                <!-- Bouton d'envoi WhatsApp -->
+                <button type="submit" class="btn-shine w-full py-4 px-6 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-base shadow-lg shadow-[#25D366]/30 flex items-center justify-center gap-2.5 transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Envoyer la commande sur WhatsApp</span>
+                </button>
+                <p class="text-[11px] text-center text-[#6E6E73]">
+                    Vous serez redirigé vers la discussion WhatsApp officielle de <strong>NGWAVA STORE</strong> avec votre récapitulatif pré-rempli.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT COMPLET : BASE DE DONNÉES PRODUITS, SLIDER, FILTRES & WHATSAPP
+         ========================================================================== -->
+    <script>
+        /**
+         * BASE DE DONNÉES COMPLÈTE DES IPHONE DISPONIBLES CHEZ NGWAVA STORE
+         * Prix réalistes en Francs CFA (FCFA) sur le marché de Douala (Akwa MTN Dubaï)
+         */
+        const IPHONE_CATALOG = [
+            // ================= SÉRIE IPHONE 16 =================
+            {
+                id: "iphone-16-pro-max",
+                name: "iPhone 16 Pro Max",
+                series: "16",
+                condition: "Neuf Scellé",
+                basePrice: 795000,
+                storages: [
+                    { size: "256 Go", price: 795000 },
+                    { size: "512 Go", price: 920000 },
+                    { size: "1 To", price: 1050000 }
+                ],
+                colors: ["Titane Sable", "Titane Noir", "Titane Blanc", "Titane Naturel"],
+                battery: "100% (Neuf Scellé • Garantie Apple 1 an)",
+                screen: "6,9\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A18 Pro (3 nm)",
+                camera: "Triple 48 Mpx Fusion + Téléobjectif 5x + Commande caméra",
+                description: "Le fleuron absolu d'Apple avec écran 6,9 pouces, bouton Commande de l'appareil photo et autonomie record.",
+                image: "https://images.unsplash.com/photo-1726828537956-61ae115d7d7a?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-16-pro",
+                name: "iPhone 16 Pro",
+                series: "16",
+                condition: "Neuf Scellé",
+                basePrice: 695000,
+                storages: [
+                    { size: "128 Go", price: 695000 },
+                    { size: "256 Go", price: 760000 },
+                    { size: "512 Go", price: 880000 }
+                ],
+                colors: ["Titane Sable", "Titane Noir", "Titane Naturel", "Titane Blanc"],
+                battery: "100% (Neuf Scellé • Garantie Apple 1 an)",
+                screen: "6,3\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A18 Pro",
+                camera: "Triple 48 Mpx Pro + Vidéo 4K 120 i/s Dolby Vision",
+                description: "Toute la puissance Pro dans un format ergonomique en titane grade 5.",
+                image: "https://images.unsplash.com/photo-1727093493864-0bcbd16c7e6d?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-16-plus",
+                name: "iPhone 16 Plus",
+                series: "16",
+                condition: "Neuf Scellé",
+                basePrice: 615000,
+                storages: [
+                    { size: "128 Go", price: 615000 },
+                    { size: "256 Go", price: 675000 },
+                    { size: "512 Go", price: 765000 }
+                ],
+                colors: ["Outremer", "Sarcelle", "Rose", "Blanc", "Noir"],
+                battery: "100% (Neuf Scellé • Garantie Apple 1 an)",
+                screen: "6,7\" Super Retina XDR OLED",
+                chip: "Puce Apple A18",
+                camera: "Double caméra 48 Mpx Fusion + Ultra grand-angle",
+                description: "Grand écran lumineux 6,7 pouces, bouton Action et puce A18 taillée pour Apple Intelligence.",
+                image: "https://images.unsplash.com/photo-1726839662758-e3b5da59b0fb?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-16",
+                name: "iPhone 16",
+                series: "16",
+                condition: "Neuf Scellé",
+                basePrice: 545000,
+                storages: [
+                    { size: "128 Go", price: 545000 },
+                    { size: "256 Go", price: 605000 },
+                    { size: "512 Go", price: 695000 }
+                ],
+                colors: ["Outremer", "Sarcelle", "Rose", "Noir", "Blanc"],
+                battery: "100% (Neuf Scellé • Garantie Apple 1 an)",
+                screen: "6,1\" Super Retina XDR OLED",
+                chip: "Puce Apple A18",
+                camera: "Double capteur 48 Mpx Fusion + Commande caméra",
+                description: "Design repensé avec module photo vertical, bouton Action et performances de pointe.",
+                image: "https://images.unsplash.com/photo-1726839662758-e3b5da59b0fb?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+
+            // ================= SÉRIE IPHONE 15 =================
+            {
+                id: "iphone-15-pro-max",
+                name: "iPhone 15 Pro Max",
+                series: "15",
+                condition: "Venue Grade A+",
+                basePrice: 620000,
+                storages: [
+                    { size: "256 Go", price: 620000 },
+                    { size: "512 Go", price: 695000 },
+                    { size: "1 To", price: 760000 }
+                ],
+                colors: ["Titane Naturel", "Titane Bleu", "Titane Noir", "Titane Blanc"],
+                battery: "92% – 100% Certifiée (Garantie Boutique)",
+                screen: "6,7\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A17 Pro",
+                camera: "Triple 48 Mpx + Téléobjectif optique 5x",
+                description: "Le best-seller incontesté à Douala. Châssis en titane léger, USB-C rapide et zoom optique 5x.",
+                image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-15-pro",
+                name: "iPhone 15 Pro",
+                series: "15",
+                condition: "Venue Grade A+",
+                basePrice: 535000,
+                storages: [
+                    { size: "128 Go", price: 535000 },
+                    { size: "256 Go", price: 585000 },
+                    { size: "512 Go", price: 645000 }
+                ],
+                colors: ["Titane Bleu", "Titane Naturel", "Titane Noir", "Titane Blanc"],
+                battery: "90% – 99% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A17 Pro",
+                camera: "Triple capteur 48 Mpx ProRAW",
+                description: "Format compact en titane brossé avec bouton Action personnalisable et puce A17 Pro.",
+                image: "https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-15-plus",
+                name: "iPhone 15 Plus",
+                series: "15",
+                condition: "Venue Grade A+",
+                basePrice: 465000,
+                storages: [
+                    { size: "128 Go", price: 465000 },
+                    { size: "256 Go", price: 510000 }
+                ],
+                colors: ["Rose", "Noir", "Bleu", "Vert", "Jaune"],
+                battery: "91% – 100% Certifiée (Garantie Boutique)",
+                screen: "6,7\" Super Retina XDR Dynamic Island",
+                chip: "Puce Apple A16 Bionic",
+                camera: "Capteur principal 48 Mpx + Ultra grand-angle",
+                description: "Une autonomie monumentale sur grand écran 6,7 pouces avec Dynamic Island et port USB-C.",
+                image: "https://images.unsplash.com/photo-1695048132832-b41495f12eb4?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-15",
+                name: "iPhone 15",
+                series: "15",
+                condition: "Venue Grade A+",
+                basePrice: 415000,
+                storages: [
+                    { size: "128 Go", price: 415000 },
+                    { size: "256 Go", price: 460000 }
+                ],
+                colors: ["Noir", "Rose", "Bleu", "Vert", "Jaune"],
+                battery: "90% – 99% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR Dynamic Island",
+                chip: "Puce Apple A16 Bionic",
+                camera: "Capteur 48 Mpx haute résolution",
+                description: "Verre arrière teinté dans la masse, Dynamic Island, USB-C et appareil photo 48 Mpx.",
+                image: "https://images.unsplash.com/photo-1695048132832-b41495f12eb4?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+
+            // ================= SÉRIE IPHONE 14 =================
+            {
+                id: "iphone-14-pro-max",
+                name: "iPhone 14 Pro Max",
+                series: "14",
+                condition: "Venue Grade A+",
+                basePrice: 475000,
+                storages: [
+                    { size: "128 Go", price: 475000 },
+                    { size: "256 Go", price: 515000 },
+                    { size: "512 Go", price: 565000 }
+                ],
+                colors: ["Violet Intense", "Noir Sidéral", "Or", "Argent"],
+                battery: "89% – 98% Certifiée (Garantie Boutique)",
+                screen: "6,7\" Super Retina XDR Always-On 120Hz",
+                chip: "Puce Apple A16 Bionic",
+                camera: "Triple capteur 48 Mpx + Mode Cinématique 4K",
+                description: "L'élégance de l'acier inoxydable et du Violet Intense avec écran Always-On et Dynamic Island.",
+                image: "https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-14-pro",
+                name: "iPhone 14 Pro",
+                series: "14",
+                condition: "Venue Grade A+",
+                basePrice: 410000,
+                storages: [
+                    { size: "128 Go", price: 410000 },
+                    { size: "256 Go", price: 450000 },
+                    { size: "512 Go", price: 495000 }
+                ],
+                colors: ["Violet Intense", "Noir Sidéral", "Or", "Argent"],
+                battery: "89% – 97% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A16 Bionic",
+                camera: "Triple caméra 48 Mpx Pro",
+                description: "Performances professionnelles, écran ultra-lumineux en plein soleil et finitions haut de gamme.",
+                image: "https://images.unsplash.com/photo-1664478546384-d57ffe74a78c?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-14-plus",
+                name: "iPhone 14 Plus",
+                series: "14",
+                condition: "Venue Grade A+",
+                basePrice: 335000,
+                storages: [
+                    { size: "128 Go", price: 335000 },
+                    { size: "256 Go", price: 370000 }
+                ],
+                colors: ["Minuit", "Lumière Stellaire", "Bleu", "Mauve", "Rouge"],
+                battery: "90% – 98% Certifiée (Garantie Boutique)",
+                screen: "6,7\" Super Retina XDR OLED",
+                chip: "Puce Apple A15 Bionic (GPU 5 cœurs)",
+                camera: "Double capteur 12 Mpx Photonic Engine",
+                description: "Grand format 6,7 pouces léger et endurant pour le multimédia et les réseaux sociaux.",
+                image: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-14",
+                name: "iPhone 14",
+                series: "14",
+                condition: "Venue Grade A+",
+                basePrice: 295000,
+                storages: [
+                    { size: "128 Go", price: 295000 },
+                    { size: "256 Go", price: 330000 }
+                ],
+                colors: ["Minuit", "Lumière Stellaire", "Bleu", "Mauve"],
+                battery: "90% – 98% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR OLED",
+                chip: "Puce Apple A15 Bionic",
+                camera: "Double capteur 12 Mpx + Mode Action vidéo",
+                description: "Fiable, rapide et excellent en photo basse lumière grâce au Photonic Engine.",
+                image: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+
+            // ================= SÉRIE IPHONE 13 =================
+            {
+                id: "iphone-13-pro-max",
+                name: "iPhone 13 Pro Max",
+                series: "13",
+                condition: "Venue Grade A+",
+                basePrice: 365000,
+                storages: [
+                    { size: "128 Go", price: 365000 },
+                    { size: "256 Go", price: 400000 },
+                    { size: "512 Go", price: 440000 }
+                ],
+                colors: ["Bleu Alpin", "Graphite", "Or", "Argent", "Vert Alpin"],
+                battery: "88% – 96% Certifiée (Garantie Boutique)",
+                screen: "6,7\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A15 Bionic",
+                camera: "Triple caméra 12 Mpx Pro + Mode Macro & Cinématique",
+                description: "Un classique indétrônable : écran 120Hz fluide, batterie endurante et finition Bleu Alpin.",
+                image: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-13-pro",
+                name: "iPhone 13 Pro",
+                series: "13",
+                condition: "Venue Grade A+",
+                basePrice: 315000,
+                storages: [
+                    { size: "128 Go", price: 315000 },
+                    { size: "256 Go", price: 345000 }
+                ],
+                colors: ["Bleu Alpin", "Graphite", "Or", "Argent"],
+                battery: "88% – 96% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR ProMotion 120Hz",
+                chip: "Puce Apple A15 Bionic",
+                camera: "Triple capteur 12 Mpx Pro avec zoom optique 3x",
+                description: "Écran ProMotion 120Hz et triple appareil photo professionnel à prix très accessible.",
+                image: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-13",
+                name: "iPhone 13",
+                series: "13",
+                condition: "Venue Grade A+",
+                basePrice: 245000,
+                storages: [
+                    { size: "128 Go", price: 245000 },
+                    { size: "256 Go", price: 275000 }
+                ],
+                colors: ["Minuit", "Lumière Stellaire", "Bleu", "Rose", "Vert"],
+                battery: "89% – 97% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR OLED",
+                chip: "Puce Apple A15 Bionic",
+                camera: "Double caméra 12 Mpx en diagonale + Mode Cinématique",
+                description: "L'un des iPhone les plus demandés au Cameroun pour son équilibre parfait entre prix et puissance.",
+                image: "https://images.unsplash.com/photo-1632633173522-47456de71b76?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-13-mini",
+                name: "iPhone 13 mini",
+                series: "13",
+                condition: "Venue Grade A+",
+                basePrice: 215000,
+                storages: [
+                    { size: "128 Go", price: 215000 },
+                    { size: "256 Go", price: 240000 }
+                ],
+                colors: ["Minuit", "Lumière Stellaire", "Bleu", "Rose"],
+                battery: "88% – 95% Certifiée (Garantie Boutique)",
+                screen: "5,4\" Super Retina XDR OLED",
+                chip: "Puce Apple A15 Bionic",
+                camera: "Double capteur 12 Mpx stabilisé",
+                description: "Format ultra-compact tenant dans une seule main avec toute la rapidité de la puce A15.",
+                image: "https://images.unsplash.com/photo-1632633173522-47456de71b76?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+
+            // ================= SÉRIE IPHONE 12 =================
+            {
+                id: "iphone-12-pro-max",
+                name: "iPhone 12 Pro Max",
+                series: "12",
+                condition: "Venue Grade A+",
+                basePrice: 275000,
+                storages: [
+                    { size: "128 Go", price: 275000 },
+                    { size: "256 Go", price: 305000 },
+                    { size: "512 Go", price: 335000 }
+                ],
+                colors: ["Bleu Pacifique", "Graphite", "Or", "Argent"],
+                battery: "87% – 95% Certifiée (Garantie Boutique)",
+                screen: "6,7\" Super Retina XDR OLED",
+                chip: "Puce Apple A14 Bionic (5G)",
+                camera: "Triple caméra 12 Mpx + Scanner LiDAR",
+                description: "Grand écran 6,7 pouces à bords plats en acier, compatible 5G et coloris Bleu Pacifique iconique.",
+                image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-12-pro",
+                name: "iPhone 12 Pro",
+                series: "12",
+                condition: "Venue Grade A+",
+                basePrice: 235000,
+                storages: [
+                    { size: "128 Go", price: 235000 },
+                    { size: "256 Go", price: 260000 }
+                ],
+                colors: ["Bleu Pacifique", "Graphite", "Or", "Argent"],
+                battery: "87% – 95% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR OLED",
+                chip: "Puce Apple A14 Bionic (5G)",
+                camera: "Triple capteur 12 Mpx + LiDAR",
+                description: "Design moderne à tranches droites, triple appareil photo et finition acier chirurgical.",
+                image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-12",
+                name: "iPhone 12",
+                series: "12",
+                condition: "Venue Grade A+",
+                basePrice: 190000,
+                storages: [
+                    { size: "64 Go", price: 190000 },
+                    { size: "128 Go", price: 210000 },
+                    { size: "256 Go", price: 235000 }
+                ],
+                colors: ["Noir", "Blanc", "Bleu", "Mauve", "Vert"],
+                battery: "88% – 96% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Super Retina XDR OLED",
+                chip: "Puce Apple A14 Bionic (5G)",
+                camera: "Double capteur 12 Mpx Mode Nuit",
+                description: "Écran OLED bord à bord, MagSafe, 5G et design contemporain à moins de 200 000 FCFA.",
+                image: "https://images.unsplash.com/photo-1611472173362-3f53dbd65d80?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-12-mini",
+                name: "iPhone 12 mini",
+                series: "12",
+                condition: "Venue Grade A+",
+                basePrice: 165000,
+                storages: [
+                    { size: "64 Go", price: 165000 },
+                    { size: "128 Go", price: 185000 }
+                ],
+                colors: ["Noir", "Blanc", "Bleu", "Rouge"],
+                battery: "87% – 94% Certifiée (Garantie Boutique)",
+                screen: "5,4\" Super Retina XDR OLED",
+                chip: "Puce Apple A14 Bionic (5G)",
+                camera: "Double capteur 12 Mpx",
+                description: "Léger, discret et puissant avec écran OLED et compatible iOS récent.",
+                image: "https://images.unsplash.com/photo-1611472173362-3f53dbd65d80?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+
+            // ================= SÉRIE IPHONE 11 =================
+            {
+                id: "iphone-11-pro-max",
+                name: "iPhone 11 Pro Max",
+                series: "11",
+                condition: "Venue Grade A+",
+                basePrice: 215000,
+                storages: [
+                    { size: "64 Go", price: 215000 },
+                    { size: "256 Go", price: 240000 }
+                ],
+                colors: ["Vert Nuit", "Gris Sidéral", "Or", "Argent"],
+                battery: "87% – 95% Certifiée (Garantie Boutique)",
+                screen: "6,5\" Super Retina XDR OLED",
+                chip: "Puce Apple A13 Bionic",
+                camera: "Triple capteur 12 Mpx (Grand-angle, Ultra, Téléobjectif)",
+                description: "Dos en verre mat texturé, triple caméra polyvalente et grande autonomie sur écran 6,5 pouces.",
+                image: "https://images.unsplash.com/photo-1574755393849-623942496936?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-11-pro",
+                name: "iPhone 11 Pro",
+                series: "11",
+                condition: "Venue Grade A+",
+                basePrice: 185000,
+                storages: [
+                    { size: "64 Go", price: 185000 },
+                    { size: "256 Go", price: 210000 }
+                ],
+                colors: ["Vert Nuit", "Gris Sidéral", "Or", "Argent"],
+                battery: "87% – 94% Certifiée (Garantie Boutique)",
+                screen: "5,8\" Super Retina XDR OLED",
+                chip: "Puce Apple A13 Bionic",
+                camera: "Triple caméra 12 Mpx Mode Nuit",
+                description: "L'expérience triple caméra Pro d'Apple dans un format maniable et élégant.",
+                image: "https://images.unsplash.com/photo-1574755393849-623942496936?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-11",
+                name: "iPhone 11",
+                series: "11",
+                condition: "Venue Grade A+",
+                basePrice: 150000,
+                storages: [
+                    { size: "64 Go", price: 150000 },
+                    { size: "128 Go", price: 170000 }
+                ],
+                colors: ["Noir", "Blanc", "Mauve", "Vert", "Jaune", "Rouge"],
+                battery: "88% – 96% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Liquid Retina HD",
+                chip: "Puce Apple A13 Bionic",
+                camera: "Double capteur 12 Mpx + Vidéo 4K 60 i/s",
+                description: "Le champion de la fiabilité et du budget maîtrisé. Double caméra grand-angle et ultra grand-angle.",
+                image: "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+
+            // ================= CLASSIQUES & SE ACCESSIBLES =================
+            {
+                id: "iphone-xs-max",
+                name: "iPhone XS Max",
+                series: "CLASSICS",
+                condition: "Venue Grade A+",
+                basePrice: 145000,
+                storages: [
+                    { size: "64 Go", price: 145000 },
+                    { size: "256 Go", price: 165000 }
+                ],
+                colors: ["Or", "Gris Sidéral", "Argent"],
+                battery: "86% – 95% Certifiée (Garantie Boutique)",
+                screen: "6,5\" Super Retina OLED",
+                chip: "Puce Apple A12 Bionic",
+                camera: "Double caméra 12 Mpx Portrait",
+                description: "Grand écran OLED 6,5 pouces et cadre en acier doré ou sidéral à prix doux.",
+                image: "https://images.unsplash.com/photo-1537589376225-5405c60a5bd8?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-xr",
+                name: "iPhone XR",
+                series: "CLASSICS",
+                condition: "Venue Grade A+",
+                basePrice: 115000,
+                storages: [
+                    { size: "64 Go", price: 115000 },
+                    { size: "128 Go", price: 130000 }
+                ],
+                colors: ["Noir", "Blanc", "Bleu", "Corail", "Rouge", "Jaune"],
+                battery: "87% – 96% Certifiée (Garantie Boutique)",
+                screen: "6,1\" Liquid Retina HD",
+                chip: "Puce Apple A12 Bionic",
+                camera: "Caméra 12 Mpx Mode Portrait + Face ID",
+                description: "Le meilleur point d'entrée dans l'univers Face ID d'Apple : grand écran 6,1\" et excellente autonomie.",
+                image: "https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=700&q=80",
+                popular: true
+            },
+            {
+                id: "iphone-x",
+                name: "iPhone X",
+                series: "CLASSICS",
+                condition: "Venue Grade A+",
+                basePrice: 110000,
+                storages: [
+                    { size: "64 Go", price: 110000 },
+                    { size: "256 Go", price: 125000 }
+                ],
+                colors: ["Gris Sidéral", "Argent"],
+                battery: "86% – 94% Certifiée (Garantie Boutique)",
+                screen: "5,8\" Super Retina OLED",
+                chip: "Puce Apple A11 Bionic",
+                camera: "Double capteur 12 Mpx stabilisé",
+                description: "Écran OLED bord à bord, acier inoxydable et Face ID à petit budget.",
+                image: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            },
+            {
+                id: "iphone-se-3",
+                name: "iPhone SE (3e génération)",
+                series: "CLASSICS",
+                condition: "Venue Grade A+",
+                basePrice: 140000,
+                storages: [
+                    { size: "64 Go", price: 140000 },
+                    { size: "128 Go", price: 160000 }
+                ],
+                colors: ["Minuit", "Lumière Stellaire", "Rouge"],
+                battery: "90% – 98% Certifiée (Garantie Boutique)",
+                screen: "4,7\" Retina HD + Bouton Touch ID",
+                chip: "Puce Apple A15 Bionic (5G)",
+                camera: "Caméra 12 Mpx Smart HDR 4",
+                description: "La puissance de l'iPhone 13 (puce A15 + 5G) avec le bouton d'accueil Touch ID classique.",
+                image: "https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=700&q=80",
+                popular: false
+            }
+        ];
+
+        // Numéro WhatsApp officiel de NGWAVA STORE (Cameroun)
+        const WHATSAPP_NUMBER = "237654865210";
+
+        // État courant de sélection pour la modale de commande
+        let currentSelectedPhone = null;
+        let currentSelectedStorage = null;
+
+        /**
+         * Formate un montant numérique en Francs CFA lisible (ex: 620 000 FCFA)
+         */
+        function formatFCFA(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+        }
+
+        /**
+         * ==========================================================================
+         * GESTION DU HERO SLIDER AUTOMATIQUE & INTERACTIF
+         * ==========================================================================
+         */
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide-item');
+        const dots = document.querySelectorAll('.slider-dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            if (index >= slides.length) currentSlideIndex = 0;
+            else if (index < 0) currentSlideIndex = slides.length - 1;
+            else currentSlideIndex = index;
+
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentSlideIndex);
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlideIndex) {
+                    dot.classList.remove('w-2.5', 'bg-gray-300');
+                    dot.classList.add('w-8', 'bg-[#1D1D1F]');
+                } else {
+                    dot.classList.remove('w-8', 'bg-[#1D1D1F]');
+                    dot.classList.add('w-2.5', 'bg-gray-300');
+                }
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlideIndex + 1);
+            resetSlideTimer();
+        }
+
+        function prevSlide() {
+            showSlide(currentSlideIndex - 1);
+            resetSlideTimer();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetSlideTimer();
+        }
+
+        function resetSlideTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                showSlide(currentSlideIndex + 1);
+            }, 6000);
+        }
+
+        /**
+         * ==========================================================================
+         * RENDU DYNAMIQUE DU CATALOGUE & FILTRAGE EN TEMPS RÉEL
+         * ==========================================================================
+         */
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const visibleCountEl = document.getElementById('visibleCount');
+
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const seriesVal = document.getElementById('seriesFilter').value;
+            const conditionVal = document.getElementById('conditionFilter').value;
+            const sortVal = document.getElementById('sortFilter').value;
+
+            // Filtrage
+            let filtered = IPHONE_CATALOG.filter(phone => {
+                const matchesSearch = phone.name.toLowerCase().includes(searchTerm) || 
+                                      phone.colors.some(c => c.toLowerCase().includes(searchTerm)) ||
+                                      phone.chip.toLowerCase().includes(searchTerm);
+                const matchesSeries = (seriesVal === "ALL") || (phone.series === seriesVal);
+                const matchesCondition = (conditionVal === "ALL") || (phone.condition === conditionVal);
+                return matchesSearch && matchesSeries && matchesCondition;
+            });
+
+            // Tri
+            if (sortVal === "price-asc") {
+                filtered.sort((a, b) => a.basePrice - b.basePrice);
+            } else if (sortVal === "price-desc") {
+                filtered.sort((a, b) => b.basePrice - a.basePrice);
+            }
+
+            visibleCountEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(phone => {
+                const storageTags = phone.storages.map(s => 
+                    `<span class="px-2 py-0.5 rounded-md bg-[#F5F5F7] text-[#1D1D1F] text-[11px] font-semibold">${s.size}</span>`
+                ).join('');
+
+                const conditionBadgeClass = phone.condition === "Neuf Scellé" 
+                    ? "bg-[#0071E3] text-white" 
+                    : "bg-[#1D1D1F] text-white";
+
+                const fallbackImg = `https://placehold.co/600x480/F5F5F7/1D1D1F?text=${encodeURIComponent(phone.name)}`;
+
+                return `
+                <article class="product-card flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <!-- Zone Image -->
+                        <div class="relative h-56 bg-[#F5F5F7] overflow-hidden group cursor-pointer" onclick="openDetailsModal('${phone.id}')">
+                            <img src="${phone.image}" 
+                                 onerror="this.src='${fallbackImg}'"
+                                 alt="${phone.name} - NGWAVA STORE Douala" 
+                                 loading="lazy"
+                                 class="product-img w-full h-full object-cover">
+                            
+                            <!-- Badge État -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${conditionBadgeClass}">
+                                ${phone.condition}
+                            </span>
+
+                            <!-- Bouton rapide Détails -->
+                            <button onclick="event.stopPropagation(); openDetailsModal('${phone.id}')" 
+                                    aria-label="Voir la fiche technique de ${phone.name}"
+                                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1D1D1F] flex items-center justify-center shadow-sm transition cursor-pointer">
+                                <i class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Contenu Carte -->
+                        <div class="p-5 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-extrabold text-lg text-[#1D1D1F] leading-snug hover:text-[#0071E3] transition cursor-pointer" onclick="openDetailsModal('${phone.id}')">
+                                    ${phone.name}
+                                </h3>
+                            </div>
+
+                            <!-- Capacités disponibles -->
+                            <div class="flex flex-wrap gap-1.5">
+                                ${storageTags}
+                            </div>
+
+                            <!-- Infos clés -->
+                            <p class="text-xs text-[#6E6E73] line-clamp-2">
+                                ${phone.description}
+                            </p>
+
+                            <div class="pt-1 text-[11px] font-medium text-emerald-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-battery-three-quarters"></i>
+                                <span class="truncate">${phone.battery}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prix & Boutons d'action -->
+                    <div class="px-5 pb-5 pt-3 border-t border-gray-100 space-y-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-[#6E6E73]">Dès</span>
+                            <span class="text-xl font-extrabold text-[#1D1D1F]">${formatFCFA(phone.basePrice)}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2">
+                            <button onclick="openOrderModal('${phone.id}')" 
+                                    class="btn-shine w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Commander sur WhatsApp</span>
+                            </button>
+                            <button onclick="openDetailsModal('${phone.id}')" 
+                                    class="w-full py-2 px-4 rounded-full bg-[#F5F5F7] hover:bg-gray-200 text-[#1D1D1F] text-xs font-semibold transition cursor-pointer">
+                                Détails techniques
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = "";
+            document.getElementById('seriesFilter').value = "ALL";
+            document.getElementById('conditionFilter').value = "ALL";
+            document.getElementById('sortFilter').value = "featured";
+            updateActivePill("ALL");
+            renderProducts();
+        }
+
+        function updateActivePill(series) {
+            document.querySelectorAll('.pill-btn').forEach(btn => {
+                if (btn.dataset.series === series) {
+                    btn.classList.remove('bg-[#F5F5F7]', 'text-[#1D1D1F]');
+                    btn.classList.add('bg-[#1D1D1F]', 'text-white');
+                } else {
+                    btn.classList.remove('bg-[#1D1D1F]', 'text-white');
+                    btn.classList.add('bg-[#F5F5F7]', 'text-[#1D1D1F]');
+                }
+            });
+        }
+
+        /**
+         * ==========================================================================
+         * MODALE DÉTAILS TECHNIQUES
+         * ==========================================================================
+         */
+        function openDetailsModal(phoneId) {
+            const phone = IPHONE_CATALOG.find(p => p.id === phoneId);
+            if (!phone) return;
+
+            const fallbackImg = `https://placehold.co/600x480/F5F5F7/1D1D1F?text=${encodeURIComponent(phone.name)}`;
+            const imgEl = document.getElementById('detailImg');
+            imgEl.src = phone.image;
+            imgEl.onerror = () => { imgEl.src = fallbackImg; };
+
+            document.getElementById('detailBadge').textContent = `${phone.condition} • Série iPhone ${phone.series}`;
+            document.getElementById('detailTitle').textContent = phone.name;
+            document.getElementById('detailPrice').textContent = `À partir de ${formatFCFA(phone.basePrice)}`;
+            document.getElementById('detailDesc').textContent = phone.description;
+            document.getElementById('detailScreen').textContent = phone.screen;
+            document.getElementById('detailChip').textContent = phone.chip;
+            document.getElementById('detailCamera').textContent = phone.camera;
+            document.getElementById('detailBattery').textContent = phone.battery;
+
+            document.getElementById('detailColorsList').innerHTML = phone.colors.map(color => 
+                `<span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-gray-200 text-xs font-medium text-[#1D1D1F]">${color}</span>`
+            ).join('');
+
+            const orderBtn = document.getElementById('detailOrderBtn');
+            orderBtn.onclick = () => {
+                closeModal('detailsModal');
+                openOrderModal(phone.id);
+            };
+
+            const modal = document.getElementById('detailsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        /**
+         * ==========================================================================
+         * MODALE DE COMMANDE INTELLIGENTE WHATSAPP
+         * ==========================================================================
+         */
+        function openOrderModal(phoneId) {
+            const phone = IPHONE_CATALOG.find(p => p.id === phoneId);
+            if (!phone) return;
+
+            currentSelectedPhone = phone;
+            currentSelectedStorage = phone.storages[0];
+
+            const fallbackImg = `https://placehold.co/300x300/F5F5F7/1D1D1F?text=${encodeURIComponent(phone.name)}`;
+            const imgEl = document.getElementById('orderPhoneImg');
+            imgEl.src = phone.image;
+            imgEl.onerror = () => { imgEl.src = fallbackImg; };
+
+            document.getElementById('orderPhoneCondition').textContent = phone.condition;
+            document.getElementById('orderPhoneName').textContent = phone.name;
+            document.getElementById('orderDynamicPrice').textContent = formatFCFA(currentSelectedStorage.price);
+
+            // Rendu des options de capacité
+            const storageContainer = document.getElementById('storageOptionsContainer');
+            storageContainer.innerHTML = phone.storages.map((st, idx) => `
+                <button type="button" onclick="selectOrderStorage(${idx})" id="storageBtn-${idx}"
+                        class="storage-choice-btn p-2.5 rounded-xl border text-center transition cursor-pointer ${idx === 0 ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3] font-bold' : 'border-gray-200 bg-[#F5F5F7] text-[#1D1D1F] font-medium'}">
+                    <span class="block text-xs">${st.size}</span>
+                    <span class="block text-[10px] opacity-80 mt-0.5">${formatFCFA(st.price)}</span>
+                </button>
+            `).join('');
+
+            // Rendu des couleurs
+            const colorSelect = document.getElementById('orderColorSelect');
+            colorSelect.innerHTML = phone.colors.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectOrderStorage(index) {
+            if (!currentSelectedPhone) return;
+            currentSelectedStorage = currentSelectedPhone.storages[index];
+            document.getElementById('orderDynamicPrice').textContent = formatFCFA(currentSelectedStorage.price);
+
+            document.querySelectorAll('.storage-choice-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = "storage-choice-btn p-2.5 rounded-xl border text-center transition cursor-pointer border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3] font-bold";
+                } else {
+                    btn.className = "storage-choice-btn p-2.5 rounded-xl border text-center transition cursor-pointer border-gray-200 bg-[#F5F5F7] text-[#1D1D1F] font-medium";
+                }
+            });
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Soumission du formulaire vers WhatsApp (+237 6 54 86 52 10)
+        document.getElementById('whatsappOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!currentSelectedPhone || !currentSelectedStorage) return;
+
+            const color = document.getElementById('orderColorSelect').value;
+            const delivery = document.getElementById('orderDeliverySelect').value;
+            const customerName = document.getElementById('orderCustomerName').value.trim();
+
+            const message = 
+`Bonjour *NGWAVA STORE* (Akwa, MTN Dubaï) 👋,
+Je souhaite commander l'appareil suivant depuis votre site web :
+
+📱 *Modèle :* ${currentSelectedPhone.name} (${currentSelectedPhone.condition})
+💾 *Capacité :* ${currentSelectedStorage.size}
+🎨 *Couleur :* ${color}
+💰 *Prix affiché :* ${formatFCFA(currentSelectedStorage.price)}
+🚚 *Réception :* ${delivery}
+👤 *Client :* ${customerName}
+
+Merci de me confirmer la disponibilité immédiate !`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            closeModal('orderModal');
+        });
+
+        /**
+         * ==========================================================================
+         * INITIALISATION DES ÉVÉNEMENTS AU CHARGEMENT DE LA PAGE
+         * ==========================================================================
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            // Année courante dans le footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // Badge nombre total de modèles
+            document.getElementById('totalCountBadge').textContent = IPHONE_CATALOG.length;
+
+            // Rendu initial du catalogue
+            renderProducts();
+
+            // Démarrage du carrousel automatique
+            resetSlideTimer();
+
+            // Écouteurs de recherche et filtres
+            document.getElementById('searchInput').addEventListener('input', renderProducts);
+            document.getElementById('seriesFilter').addEventListener('change', (e) => {
+                updateActivePill(e.target.value);
+                renderProducts();
+            });
+            document.getElementById('conditionFilter').addEventListener('change', renderProducts);
+            document.getElementById('sortFilter').addEventListener('change', renderProducts);
+
+            // Pilules de filtres rapides
+            document.querySelectorAll('.pill-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const series = btn.dataset.series;
+                    document.getElementById('seriesFilter').value = series;
+                    updateActivePill(series);
+                    renderProducts();
+                });
+            });
+
+            // Menu Mobile Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Accordéon FAQ
+            document.querySelectorAll('.faq-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    const isOpen = !content.classList.contains('hidden');
+
+                    // Fermer les autres éléments
+                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.faq-btn i').forEach(i => {
+                        i.classList.remove('fa-minus', 'rotate-180');
+                        i.classList.add('fa-plus');
+                    });
+
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.classList.remove('fa-plus');
+                        icon.classList.add('fa-minus');
+                    }
+                });
+            });
+
+            // Fermeture des modales au clic en dehors
+            ['detailsModal', 'orderModal'].forEach(id => {
+                const modal = document.getElementById(id);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal(id);
+                });
+            });
+
+            // Animation Scroll Reveal via IntersectionObserver
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
